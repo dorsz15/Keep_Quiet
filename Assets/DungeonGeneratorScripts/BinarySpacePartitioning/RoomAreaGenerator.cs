@@ -20,7 +20,7 @@ namespace Assets.DungeonGeneratorScripts
     /// </summary>
     internal class RoomAreaGenerator
     {
-        private DungeonSettings _settings;
+        private DungeonSettings _settings { get; }
         public List<Room> Rooms { get; set; } = new List<Room>();
 
         public RoomAreaGenerator(DungeonSettings settings, List<Room> rooms)
@@ -49,6 +49,7 @@ namespace Assets.DungeonGeneratorScripts
 
             if (!hasExtension)
             {
+                room.SetCenter();
                 return room;
             }
 
@@ -82,6 +83,7 @@ namespace Assets.DungeonGeneratorScripts
                         int location = UnityEngine.Random.Range(room.BottomLeftCorner.x, room.BottomRightCorner.x - width);
                         Vector2Int bottomLeft = new Vector2Int(location, room.BottomLeftCorner.y + length);
                         room.BottomLeftCorner = new Vector2Int(room.BottomLeftCorner.x, room.BottomLeftCorner.y + length);
+                        room.Length = room.Length - length;
                         room.SetExtension(width, length, bottomLeft);
                         break;
                     }
@@ -90,6 +92,7 @@ namespace Assets.DungeonGeneratorScripts
                         int location = UnityEngine.Random.Range(room.BottomLeftCorner.y, room.TopLeftCorner.y - length);
                         Vector2Int bottomLeft = new Vector2Int(room.BottomLeftCorner.x + width, location);
                         room.BottomLeftCorner = new Vector2Int(room.BottomLeftCorner.x + width, room.BottomLeftCorner.y);
+                        room.Width = room.Width - width;
                         room.SetExtension(width, length, bottomLeft);
                         break;
                     }

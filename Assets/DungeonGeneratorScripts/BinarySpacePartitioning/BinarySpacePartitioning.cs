@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets.DungeonGeneratorScripts
@@ -24,7 +20,7 @@ namespace Assets.DungeonGeneratorScripts
         public Room Root { get; set; }
         public List<Room> Rooms { get; set; } = new List<Room>();
 
-        private DungeonSettings _settings;
+        private DungeonSettings _settings { get; }
         internal BinarySpacePartitioning(DungeonSettings settings)
         {
             _settings = settings;
